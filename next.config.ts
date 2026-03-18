@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  /* Set output: "export" to regenerate static files */
 };
 
 export default nextConfig;

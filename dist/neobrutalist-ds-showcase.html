@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DLAI Neobrutalist Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================= */
+/* DESIGN TOKENS                                                  */
+/* ============================================================= */
+:root {
+  --color-bg: #F8F7F4;
+  --color-surface: #FFFFFF;
+  --color-accent: #F65B66;
+  --color-accent-hover: #E5424D;
+  --color-secondary: #237B94;
+  --color-border: #1A1A1A;
+  --color-border-light: #E5E5E5;
+  --color-text: #1A1A1A;
+  --color-text-secondary: #6B7280;
+  --color-text-inverse: #FFFFFF;
+  --color-blue: #1C74EB;
+  --color-purple: #A12F9D;
+  --color-gold: #FAB901;
+  --color-pink: #DD3C66;
+  --color-teal: #237B94;
+  --color-coral: #F65B66;
+  --color-navy: #0A1628;
+  --color-green: #2D9F6F;
+  --color-success: #2D9F6F;
+  --color-warning: #FAB901;
+  --color-error: #F65B66;
+  --color-info: #1C74EB;
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Open Sans', sans-serif;
+  --border-width: 2px;
+  --border-radius: 10px;
+  --border-radius-sm: 6px;
+  --shadow-sm: 2px 2px 0px var(--color-border);
+  --shadow: 4px 4px 0px var(--color-border);
+  --shadow-lg: 6px 6px 0px var(--color-border);
+  --shadow-accent: 4px 4px 0px var(--color-accent);
+}
+[data-theme="dark"] {
+  --color-bg: #0A1628;
+  --color-surface: #111D2E;
+  --color-border: #E5E5E5;
+  --color-border-light: #2A3A4E;
+  --color-text: #F8F7F4;
+  --color-text-secondary: #9CA3AF;
+  --color-text-inverse: #0A1628;
+}
+
+/* ============================================================= */
+/* BASE                                                           */
+/* ============================================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; transition: background 0.25s ease, color 0.25s ease; }
+h1,h2,h3,h4 { font-family: var(--font-heading); line-height: 1.2; letter-spacing: -0.02em; }
+.container { max-width: 1024px; margin: 0 auto; padding: 0 24px; }
+.section { margin-bottom: 64px; }
+.section-title { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+.section-desc { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 24px; max-width: 640px; }
+.demo-box { border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius); overflow: hidden; margin-bottom: 16px; }
+.demo-label { padding: 8px 16px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-heading); font-weight: 600; font-size: 12px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+.demo-content { padding: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.demo-content.col { flex-direction: column; align-items: stretch; }
+.demo-content.muted { background: var(--color-bg); }
+.divider { display: flex; align-items: center; gap: 12px; margin: 48px 0; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--color-border-light); }
+.divider span { font-family: var(--font-heading); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-secondary); white-space: nowrap; }
+
+/* ============================================================= */
+/* COMPONENTS                                                     */
+/* ============================================================= */
+
+/* Button */
+.btn { font-family: var(--font-heading); font-weight: 600; font-size: 14px; padding: 12px 24px; border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius); box-shadow: var(--shadow-sm); cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; display: inline-flex; align-items: center; gap: 8px; }
+.btn:hover { transform: translate(-1px,-1px); box-shadow: var(--shadow); }
+.btn:active { transform: translate(2px,2px); box-shadow: none; }
+.btn-primary { background: var(--color-accent); color: var(--color-text-inverse); }
+.btn-secondary { background: var(--color-surface); color: var(--color-text); }
+.btn-ghost { background: transparent; color: var(--color-text); border-color: transparent; box-shadow: none; }
+.btn-ghost:hover { box-shadow: none; transform: none; }
+.btn-destructive { background: var(--color-error); color: var(--color-text-inverse); }
+.btn-sm { font-size: 12px; padding: 8px 16px; }
+.btn-lg { font-size: 15px; padding: 16px 32px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Badge */
+.badge { font-family: var(--font-heading); font-weight: 600; font-size: 12px; padding: 4px 12px; border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius); display: inline-block; }
+.badge-default { background: var(--color-bg); }
+.badge-accent { background: var(--color-accent); color: var(--color-text-inverse); }
+.badge-success { background: var(--color-success); color: white; }
+.badge-warning { background: var(--color-warning); color: var(--color-text); }
+.badge-outline { background: transparent; }
+
+/* Card */
+.card { background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius); box-shadow: var(--shadow); padding: 24px; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.card-interactive { cursor: pointer; }
+.card-interactive:hover { transform: translate(-1px,-1px); box-shadow: var(--shadow-lg); }
+.card-interactive:active { transform: translate(2px,2px); box-shadow: var(--shadow-sm); }
+.card-accent { border-color: var(--color-accent); box-shadow: var(--shadow-accent); }
+
+/* Input */
+.input { width: 100%; padding: 12px 16px; font-family: var(--font-body); font-size: 14px; border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius); background: var(--color-surface); color: var(--color-text); outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.input:focus { border-color: var(--color-accent); box-shadow: var(--shadow-accent); }
+.input-label { display: block; font-family: var(--font-heading); font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+
+/* Toggle */
+.toggle { width: 44px; height: 24px; border-radius: 12px; border: var(--border-width) solid var(--color-border); background: var(--color-bg); position: relative; cursor: pointer; transition: background 0.15s ease; }
+.toggle.active { background: var(--color-accent); }
+.toggle-dot { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-surface); border: var(--border-width) solid var(--color-border); transition: left 0.15s ease; }
+.toggle.active .toggle-dot { left: 22px; }
+
+/* Avatar */
+.avatar { width: 36px; height: 36px; border-radius: 50%; border: var(--border-width) solid var(--color-border); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 700; font-size: 12px; color: white; flex-shrink: 0; }
+
+/* TabNav */
+.tabnav { display: flex; gap: 20px; border-bottom: 2px solid var(--color-border-light); }
+.tab { font-family: var(--font-heading); font-weight: 600; font-size: 14px; padding: 8px 0 12px; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; color: var(--color-text-secondary); cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+.tab.active { color: var(--color-text); border-bottom-color: var(--color-accent); }
+
+/* Progress */
+.progress-bar { height: 12px; border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius-sm); background: var(--color-bg); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: inherit; transition: width 0.25s ease; }
+.progress-dots { display: flex; gap: 8px; align-items: center; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-border-light); }
+.dot.active { width: 12px; height: 12px; background: var(--color-accent); border: var(--border-width) solid var(--color-border); animation: dotPulse 1.5s ease-in-out infinite; }
+.dot.completed { background: var(--color-accent); }
+
+/* Alert */
+.alert { padding: 16px 20px; border: 1px solid var(--color-border-light); border-radius: var(--border-radius); background: var(--color-surface); display: flex; gap: 12px; }
+.alert-info { border-left: 4px solid var(--color-info); }
+.alert-success { border-left: 4px solid var(--color-success); }
+.alert-warning { border-left: 4px solid var(--color-warning); }
+.alert-error { border-left: 4px solid var(--color-error); }
+
+/* Toast */
+.toast { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius); box-shadow: var(--shadow); min-width: 300px; }
+.toast-success { border-left: 4px solid var(--color-success); }
+.toast-error { border-left: 4px solid var(--color-error); }
+
+/* Skeleton */
+.skeleton { background: var(--color-border-light); border-radius: 4px; animation: pulse 1.5s ease-in-out infinite; }
+
+/* Timeline */
+.timeline-item { display: flex; gap: 16px; min-height: 80px; }
+.timeline-dot { width: 32px; height: 32px; border-radius: 50%; border: var(--border-width) solid var(--color-border); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 700; font-size: 12px; flex-shrink: 0; }
+.timeline-dot.completed { background: var(--color-accent); color: white; }
+.timeline-dot.active { box-shadow: 2px 2px 0px var(--color-accent); }
+.timeline-line { width: 2px; flex: 1; background: var(--color-border-light); margin: 4px auto; }
+
+/* Modal */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.modal-dialog { background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: 16px; box-shadow: var(--shadow-lg); max-width: 480px; width: 100%; animation: fadeSlideIn 0.2s ease; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--color-border-light); }
+.modal-body { padding: 24px; }
+.modal-footer { padding: 16px 24px; border-top: 1px solid var(--color-border-light); display: flex; justify-content: flex-end; gap: 12px; }
+.hidden { display: none !important; }
+
+/* Marquee */
+.marquee-strip { overflow: hidden; width: 100%; }
+.marquee-inner { display: flex; width: max-content; animation: marqueeLeft 18s linear infinite; }
+.marquee-strip:hover .marquee-inner { animation-play-state: paused; }
+
+/* Grain */
+.grain-overlay { position: absolute; inset: 0; pointer-events: none; opacity: 0.05; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: overlay; }
+
+/* Glitch */
+.glitch { position: relative; display: inline-block; cursor: pointer; }
+.glitch::before, .glitch::after { content: attr(data-text); position: absolute; top: 0; left: 0; opacity: 0; pointer-events: none; }
+.glitch::before { color: var(--color-accent); }
+.glitch::after { color: var(--color-secondary); }
+.glitch:hover::before { opacity: 0.8; animation: glitchBefore 2s steps(2) infinite; }
+.glitch:hover::after { opacity: 0.8; animation: glitchAfter 2s steps(2) infinite; }
+
+/* Morphing Blob */
+.blob { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; animation: blobMorph 8s ease-in-out infinite; opacity: 0.12; }
+
+/* Tilt card — enhanced via JS */
+.tilt-card { transition: transform 0.1s ease-out; transform-style: preserve-3d; border-radius: var(--border-radius); overflow: hidden; position: relative; }
+.tilt-glare { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; }
+
+/* Palette strip */
+.palette-strip { display: flex; border-radius: var(--border-radius); overflow: hidden; border: var(--border-width) solid var(--color-border); }
+.palette-block { flex: 1; height: 64px; display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 600; font-size: 11px; color: white; }
+
+/* Stat card */
+.stat-card { padding: 20px; }
+.stat-label { font-family: var(--font-heading); font-weight: 600; font-size: 12px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+.stat-value { font-family: var(--font-heading); font-weight: 700; font-size: 24px; line-height: 1.1; }
+.stat-change { font-family: var(--font-heading); font-weight: 600; font-size: 12px; margin-top: 8px; }
+.stat-change.up { color: var(--color-success); }
+.stat-change.down { color: var(--color-error); }
+
+/* Color swatch */
+.swatch { display: flex; flex-direction: column; gap: 8px; }
+.swatch-block { width: 100px; height: 60px; border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius); }
+.swatch-name { font-family: var(--font-heading); font-weight: 600; font-size: 12px; }
+.swatch-hex { font-size: 11px; color: var(--color-text-secondary); }
+
+/* Colored cards */
+.card-coral { border-color: #F65B66; box-shadow: 4px 4px 0px #F65B66; }
+.card-teal { border-color: #237B94; box-shadow: 4px 4px 0px #237B94; }
+.card-blue { border-color: #1C74EB; box-shadow: 4px 4px 0px #1C74EB; }
+.card-purple { border-color: #A12F9D; box-shadow: 4px 4px 0px #A12F9D; }
+
+/* Scroll progress */
+#scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--color-accent); z-index: 200; transition: width 0.05s linear; }
+
+/* Dark mode toggle */
+.theme-toggle { width: 36px; height: 36px; border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius-sm); background: var(--color-surface); cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
+
+/* ============================================================= */
+/* KEYFRAMES                                                      */
+/* ============================================================= */
+@keyframes fadeSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dotPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.4); } }
+@keyframes pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+@keyframes marqueeLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes glitchBefore { 0% { clip-path: inset(20% 0 60% 0); transform: translate(-2px,2px); } 50% { clip-path: inset(40% 0 30% 0); transform: translate(-2px,0); } 100% { clip-path: inset(80% 0 5% 0); transform: translate(2px,-2px); } }
+@keyframes glitchAfter { 0% { clip-path: inset(70% 0 5% 0); transform: translate(2px,2px); } 50% { clip-path: inset(30% 0 50% 0); transform: translate(0,-2px); } 100% { clip-path: inset(15% 0 65% 0); transform: translate(-2px,-2px); } }
+@keyframes blobMorph { 0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; } 25% { border-radius: 58% 42% 34% 66% / 63% 68% 32% 37%; } 50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; } 75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; } 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; } }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div id="scroll-progress" style="width:0%"></div>
+
+<!-- ============================================================= -->
+<!-- HEADER                                                        -->
+<!-- ============================================================= -->
+<header style="border-bottom: var(--border-width) solid var(--color-border); background: var(--color-surface); padding: 12px 24px;">
+  <div class="container" style="display:flex; align-items:center; justify-content:space-between;">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span style="font-family:var(--font-heading); font-weight:700; font-size:14px; color:var(--color-accent);">DLAI</span>
+      <span style="font-family:var(--font-heading); font-weight:700; font-size:14px;">Design System</span>
+    </div>
+    <div style="display:flex; gap:16px; align-items:center;">
+      <span style="font-family:var(--font-heading); font-weight:600; font-size:12px; color:var(--color-text-secondary);">69+ components &middot; 18 pages</span>
+      <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">&#9790;</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================= -->
+<!-- HERO                                                          -->
+<!-- ============================================================= -->
+<div class="container" style="padding-top:64px; padding-bottom:64px;">
+  <div class="section">
+    <h1 style="font-size:clamp(28px,5vw,40px); font-weight:700; line-height:1.1; margin-bottom:16px;">Neobrutalist DS</h1>
+    <p style="font-size:18px; color:var(--color-text-secondary); max-width:520px; line-height:1.5; margin-bottom:32px;">A design system built on 2px borders, offset shadows, and the satisfying click of a well-pressed button.</p>
+    <div style="display:flex; gap:12px; align-items:center; margin-bottom:24px;">
+      <div style="width:56px;height:56px;background:var(--color-accent);border:var(--border-width) solid var(--color-border);border-radius:var(--border-radius);box-shadow:var(--shadow);"></div>
+      <div style="width:56px;height:56px;background:var(--color-secondary);border:var(--border-width) solid var(--color-border);border-radius:var(--border-radius);box-shadow:var(--shadow);"></div>
+      <div style="width:56px;height:56px;background:var(--color-surface);border:var(--border-width) solid var(--color-border);border-radius:var(--border-radius);box-shadow:var(--shadow);"></div>
+      <span style="font-family:var(--font-heading);font-weight:500;font-size:12px;color:var(--color-text-secondary);margin-left:8px;">Coral &middot; Teal &middot; White</span>
+    </div>
+  </div>
+
+  <!-- THREE RULES -->
+  <div class="divider"><span>The Three Rules</span></div>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:64px;">
+    <div class="card">
+      <div style="width:40px;height:40px;border:3px solid var(--color-accent);border-radius:var(--border-radius-sm);margin-bottom:16px;"></div>
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">2px Borders</h3>
+      <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.5;">Every surface has one. The thick dark border is the defining mark.</p>
+    </div>
+    <div class="card">
+      <div style="display:flex;gap:8px;margin-bottom:16px;">
+        <div style="width:32px;height:32px;background:var(--color-surface);border:var(--border-width) solid var(--color-border);border-radius:4px;box-shadow:var(--shadow-sm);"></div>
+        <div style="width:32px;height:32px;background:var(--color-surface);border:var(--border-width) solid var(--color-border);border-radius:4px;box-shadow:var(--shadow);"></div>
+        <div style="width:32px;height:32px;background:var(--color-surface);border:var(--border-width) solid var(--color-border);border-radius:4px;box-shadow:var(--shadow-lg);"></div>
+      </div>
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Offset Shadows</h3>
+      <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.5;">Hard shadows that shift with interaction. Small, medium, large.</p>
+    </div>
+    <div class="card card-interactive">
+      <div style="width:40px;height:40px;background:var(--color-accent);border:var(--border-width) solid var(--color-border);border-radius:var(--border-radius-sm);box-shadow:var(--shadow-sm);margin-bottom:16px;"></div>
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Translate on Interact</h3>
+      <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.5;">Hover lifts, press sinks. Try this card.</p>
+    </div>
+  </div>
+
+  <!-- COLOR PALETTE -->
+  <div class="divider"><span>Color Palette</span></div>
+  <div class="palette-strip" style="margin-bottom:64px;">
+    <div class="palette-block" style="background:#F65B66;">Coral</div>
+    <div class="palette-block" style="background:#237B94;">Teal</div>
+    <div class="palette-block" style="background:#1C74EB;">Blue</div>
+    <div class="palette-block" style="background:#A12F9D;">Purple</div>
+    <div class="palette-block" style="background:#FAB901;color:#1A1A1A;">Gold</div>
+    <div class="palette-block" style="background:#DD3C66;">Pink</div>
+    <div class="palette-block" style="background:#2D9F6F;">Green</div>
+    <div class="palette-block" style="background:#0A1628;">Navy</div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="divider"><span>Buttons</span></div>
+  <div class="section">
+    <div class="demo-box">
+      <div class="demo-label">Variants</div>
+      <div class="demo-content">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-destructive">Destructive</button>
+      </div>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">Sizes</div>
+      <div class="demo-content">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Medium</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BADGES -->
+  <div class="divider"><span>Badges</span></div>
+  <div class="section">
+    <div class="demo-box">
+      <div class="demo-label">Variants</div>
+      <div class="demo-content">
+        <span class="badge badge-default">Default</span>
+        <span class="badge badge-accent">Accent</span>
+        <span class="badge badge-success">Success</span>
+        <span class="badge badge-warning">Warning</span>
+        <span class="badge badge-outline">Outline</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="divider"><span>Cards</span></div>
+  <div class="section">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px;">
+      <div class="card card-interactive card-coral" style="padding:20px;"><h4 style="font-size:14px;font-weight:600;color:#F65B66;">Coral</h4></div>
+      <div class="card card-interactive card-teal" style="padding:20px;"><h4 style="font-size:14px;font-weight:600;color:#237B94;">Teal</h4></div>
+      <div class="card card-interactive card-blue" style="padding:20px;"><h4 style="font-size:14px;font-weight:600;color:#1C74EB;">Blue</h4></div>
+      <div class="card card-interactive card-purple" style="padding:20px;"><h4 style="font-size:14px;font-weight:600;color:#A12F9D;">Purple</h4></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+      <div class="card stat-card"><p class="stat-label">Users</p><p class="stat-value">12,847</p><p class="stat-change up">+12.5%</p></div>
+      <div class="card stat-card card-teal"><p class="stat-label">Completion</p><p class="stat-value">68%</p><p class="stat-change up">+3.2%</p></div>
+      <div class="card stat-card card-coral"><p class="stat-label">Revenue</p><p class="stat-value">$48.2K</p><p class="stat-change down">-2.1%</p></div>
+      <div class="card stat-card card-purple"><p class="stat-label">Courses</p><p class="stat-value">127</p></div>
+    </div>
+  </div>
+
+  <!-- FORM CONTROLS -->
+  <div class="divider"><span>Form Controls</span></div>
+  <div class="section">
+    <div class="demo-box">
+      <div class="demo-label">Inputs</div>
+      <div class="demo-content col" style="max-width:400px;">
+        <div><label class="input-label">Name</label><input class="input" placeholder="Enter your name"></div>
+        <div><label class="input-label">Email</label><input class="input" placeholder="you@example.com" type="email"></div>
+      </div>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">Toggle</div>
+      <div class="demo-content">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="toggle" onclick="this.classList.toggle('active')"><div class="toggle-dot"></div></div>
+          <span style="font-family:var(--font-heading);font-weight:500;font-size:14px;">Notifications</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="toggle active" onclick="this.classList.toggle('active')"><div class="toggle-dot"></div></div>
+          <span style="font-family:var(--font-heading);font-weight:500;font-size:14px;">Dark mode</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="divider"><span>Navigation</span></div>
+  <div class="section">
+    <div class="demo-box">
+      <div class="demo-label">TabNav</div>
+      <div class="demo-content">
+        <div class="tabnav" id="tabnav1">
+          <button class="tab active" onclick="switchTab(this)">Path Builder</button>
+          <button class="tab" onclick="switchTab(this)">Draft</button>
+          <button class="tab" onclick="switchTab(this)">Identity</button>
+          <button class="tab" onclick="switchTab(this)">Advisor</button>
+        </div>
+      </div>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">Avatars</div>
+      <div class="demo-content">
+        <div class="avatar" style="background:var(--color-accent);">AN</div>
+        <div class="avatar" style="background:var(--color-teal);">SC</div>
+        <div class="avatar" style="background:var(--color-purple);">MR</div>
+        <div class="avatar" style="background:var(--color-green);">JK</div>
+        <div class="avatar" style="background:var(--color-navy);">DP</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div class="divider"><span>Feedback</span></div>
+  <div class="section">
+    <div class="demo-box">
+      <div class="demo-label">Loading Spinner</div>
+      <div class="demo-content muted" style="justify-content:center;flex-direction:column;align-items:center;gap:16px;padding:32px;">
+        <div style="display:flex;gap:8px;">
+          <div style="width:16px;height:16px;border:var(--border-width) solid var(--color-border);border-radius:2px;background:var(--color-accent);animation:pulse 1.2s ease-in-out 0s infinite;"></div>
+          <div style="width:16px;height:16px;border:var(--border-width) solid var(--color-border);border-radius:2px;background:var(--color-accent);animation:pulse 1.2s ease-in-out 0.2s infinite;"></div>
+          <div style="width:16px;height:16px;border:var(--border-width) solid var(--color-border);border-radius:2px;background:var(--color-accent);animation:pulse 1.2s ease-in-out 0.4s infinite;"></div>
+        </div>
+        <p style="font-family:var(--font-heading);font-weight:500;font-size:14px;color:var(--color-text-secondary);">Generating your path...</p>
+      </div>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">Progress Bars</div>
+      <div class="demo-content col">
+        <div class="progress-bar"><div class="progress-fill" style="width:25%;background:var(--color-accent);"></div></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:60%;background:var(--color-secondary);"></div></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:90%;background:var(--color-success);"></div></div>
+      </div>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">Progress Dots</div>
+      <div class="demo-content">
+        <div class="progress-dots">
+          <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">Alerts</div>
+      <div class="demo-content col">
+        <div class="alert alert-info"><span style="color:var(--color-info);">&#9432;</span><div><strong style="font-family:var(--font-heading);font-size:12px;">Catalog updated</strong><p style="font-size:13px;color:var(--color-text-secondary);">127 courses now available.</p></div></div>
+        <div class="alert alert-success"><span style="color:var(--color-success);">&#10003;</span><div><strong style="font-family:var(--font-heading);font-size:12px;">Path generated</strong><p style="font-size:13px;color:var(--color-text-secondary);">12 courses personalized for you.</p></div></div>
+        <div class="alert alert-error"><span style="color:var(--color-error);">&#10007;</span><div><strong style="font-family:var(--font-heading);font-size:12px;">Generation failed</strong><p style="font-size:13px;color:var(--color-text-secondary);">Try adjusting your time budget.</p></div></div>
+      </div>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">Skeleton</div>
+      <div class="demo-content col">
+        <div class="skeleton" style="width:80%;height:14px;"></div>
+        <div class="skeleton" style="width:60%;height:14px;"></div>
+        <div class="skeleton" style="width:70%;height:14px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAYS -->
+  <div class="divider"><span>Overlays</span></div>
+  <div class="section">
+    <div class="demo-box">
+      <div class="demo-label">Modal</div>
+      <div class="demo-content">
+        <button class="btn btn-primary" onclick="document.getElementById('modal1').classList.remove('hidden')">Open Modal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIMENTAL -->
+  <div class="divider"><span>Experimental</span></div>
+  <div class="section">
+    <div class="demo-box">
+      <div class="demo-label">Marquee Strip</div>
+      <div style="background:var(--color-accent);border-bottom:var(--border-width) solid var(--color-border);overflow:hidden;">
+        <div class="marquee-strip">
+          <div class="marquee-inner">
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">OpenAI</span>
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">Google</span>
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">Anthropic</span>
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">Meta</span>
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">Hugging Face</span>
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">LangChain</span>
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">Cohere</span>
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">AWS</span>
+            <!-- duplicate for seamless loop -->
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">OpenAI</span>
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">Google</span>
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">Anthropic</span>
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">Meta</span>
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">Hugging Face</span>
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">LangChain</span>
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">Cohere</span>
+            <span style="padding:12px 32px;font-family:var(--font-heading);font-weight:700;font-size:12px;color:white;text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap;">AWS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">Glitch Text (hover)</div>
+      <div class="demo-content" style="font-family:var(--font-heading);font-weight:700;font-size:24px;gap:32px;">
+        <span class="glitch" data-text="Subtle">Subtle</span>
+        <span class="glitch" data-text="Medium">Medium</span>
+        <span class="glitch" data-text="Heavy">Heavy</span>
+      </div>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">Morphing Blobs</div>
+      <div class="demo-content muted" style="gap:32px;padding:32px;">
+        <div class="blob" style="width:120px;height:120px;background:var(--color-accent);"></div>
+        <div class="blob" style="width:100px;height:100px;background:var(--color-secondary);animation-duration:10s;"></div>
+        <div class="blob" style="width:80px;height:80px;background:var(--color-purple);animation-duration:6s;"></div>
+      </div>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">Grain Overlay</div>
+      <div class="demo-content" style="gap:16px;">
+        <div style="position:relative;width:200px;height:120px;background:var(--color-navy);border-radius:var(--border-radius);border:var(--border-width) solid var(--color-border);overflow:hidden;">
+          <div class="grain-overlay"></div>
+          <div style="position:relative;z-index:1;padding:16px;color:white;font-family:var(--font-heading);font-weight:600;font-size:12px;">Static grain</div>
+        </div>
+        <div style="position:relative;width:200px;height:120px;background:var(--color-accent);border-radius:var(--border-radius);border:var(--border-width) solid var(--color-border);overflow:hidden;">
+          <div class="grain-overlay"></div>
+          <div style="position:relative;z-index:1;padding:16px;color:white;font-family:var(--font-heading);font-weight:600;font-size:12px;">On coral</div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">Tilt Card (move cursor)</div>
+      <div class="demo-content muted" style="justify-content:center;padding:32px;">
+        <div class="tilt-card" id="tiltCard" style="width:280px;">
+          <div class="card" style="min-height:160px;">
+            <h3 style="font-size:18px;font-weight:700;margin-bottom:12px;">3D Tilt</h3>
+            <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.5;">Move your cursor over this card. It tilts toward you.</p>
+            <div style="display:flex;gap:8px;margin-top:16px;">
+              <span class="badge badge-accent">Interactive</span>
+              <span class="badge badge-default">3D</span>
+            </div>
+          </div>
+          <div class="tilt-glare" id="tiltGlare"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="text-align:center;padding:32px 0;color:var(--color-text-secondary);font-family:var(--font-heading);font-size:12px;">
+    Neobrutalist DS &middot; 69+ components &middot; Built from DLAI Learning Paths Skill Builder
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal1" class="modal-backdrop hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 style="font-family:var(--font-heading);font-weight:700;font-size:16px;">Edit Profile</h3>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('modal1').classList.add('hidden')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:14px;color:var(--color-text-secondary);line-height:1.5;margin-bottom:16px;">Update your profile information. Changes will be reflected across all your learning paths.</p>
+      <div style="padding:16px;background:var(--color-bg);border-radius:var(--border-radius);border:1px solid var(--color-border-light);">
+        <p style="font-family:var(--font-heading);font-weight:600;font-size:12px;color:var(--color-text-secondary);">Modal body content goes here.</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" onclick="document.getElementById('modal1').classList.add('hidden')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="document.getElementById('modal1').classList.add('hidden')">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Theme toggle
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  if (html.dataset.theme === 'dark') {
+    delete html.dataset.theme;
+    btn.innerHTML = '&#9790;';
+  } else {
+    html.dataset.theme = 'dark';
+    btn.innerHTML = '&#9728;';
+  }
+}
+
+// Tab switching
+function switchTab(el) {
+  el.parentElement.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Scroll progress
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  document.getElementById('scroll-progress').style.width = progress + '%';
+}, { passive: true });
+
+// Tilt card
+const tiltCard = document.getElementById('tiltCard');
+const tiltGlare = document.getElementById('tiltGlare');
+if (tiltCard) {
+  tiltCard.addEventListener('mousemove', (e) => {
+    const rect = tiltCard.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const rotateX = (0.5 - y) * 15;
+    const rotateY = (x - 0.5) * 15;
+    tiltCard.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    tiltGlare.style.background = `radial-gradient(circle at ${x*100}% ${y*100}%, rgba(255,255,255,0.15) 0%, transparent 60%)`;
+  });
+  tiltCard.addEventListener('mouseleave', () => {
+    tiltCard.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg)';
+    tiltGlare.style.background = 'transparent';
+  });
+}
+</script>
+</body>
+</html>
